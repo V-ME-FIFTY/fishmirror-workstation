@@ -1,0 +1,35 @@
+{
+  "name": "yuyumojing-workstation",
+  "version": "1.0.0",
+  "description": "鱼与墨镜工作站 — PC 桌面版 (Electron) + 安卓手机版 (Capacitor APK)",
+  "main": "electron/main.js",
+  "scripts": {
+    "start:pc": "electron .",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "cap:sync": "npx cap sync android"
+  },
+  "build": {
+    "appId": "ci.kz.vme50.yuyumojing",
+    "productName": "鱼与墨镜工作站",
+    "files": [
+      "www/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "www/icon-512.png"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "www/icon-512.png"
+    }
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "electron": "^32.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}
