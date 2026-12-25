@@ -1,7 +1,7 @@
 {
-  "name": "鱼与墨镜工作站 — AI 小说与分镜工作台",
-  "short_name": "鱼与墨镜",
-  "description": "专为长篇网文与 AI 视频分镜打造的轻量化写作工作站",
+  "name": "鱼镜 FishMirror — AI 长篇小说与双轨批产工作站",
+  "short_name": "鱼镜 FishMirror",
+  "description": "专为七猫全勤自动批产、番茄精品人机协写与 AI 视频分镜打造的长篇小说工作站",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f172a",

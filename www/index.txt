@@ -132,6 +132,10 @@
           <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i>
           <span>分镜视频</span>
         </button>
+        <button data-view="factory" type="button" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 whitespace-nowrap transition-all">
+          <i data-lucide="factory" class="w-3.5 h-3.5"></i>
+          <span>双轨工厂</span>
+        </button>
         <button data-view="health" type="button" class="nav-tab px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 whitespace-nowrap transition-all">
           <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">工作站体检</span>
@@ -347,7 +351,7 @@
                   <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">专为长篇高强度码字优化：支持 <code class="text-indigo-500">Ctrl+S</code> 保存、<code class="text-indigo-500">Ctrl+K</code> 速搜、<code class="text-indigo-500">Ctrl+\</code> 专注模式、<code class="text-indigo-500">Alt+V</code> 一键转分镜，独立窗口运行。</p>
                 </div>
                 <div class="flex flex-wrap gap-2 pt-1">
-                  <a href="https://github.com/V-ME-FIFTY/yuyumojing-workstation/actions/workflows/build-apps.yml" target="_blank" rel="noopener noreferrer" class="flex-1 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+                  <a href="https://github.com/V-ME-FIFTY/fishmirror-workstation/actions/workflows/build-apps.yml" target="_blank" rel="noopener noreferrer" class="flex-1 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
                     <i data-lucide="download" class="w-3.5 h-3.5"></i> 下载 Windows (.EXE)
                   </a>
                   <button data-dl-action="pc-pwa" type="button" class="dl-action-btn px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-xs font-medium flex items-center gap-1">
@@ -371,7 +375,7 @@
                   <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">内置单手拇指底部导航栏（首页 / 写作 / 分镜 / 工具 / AI 助手），全屏沉浸无地址栏，随时记录灵感与拆解短剧分镜。</p>
                 </div>
                 <div class="flex flex-wrap gap-2 pt-1">
-                  <a href="https://github.com/V-ME-FIFTY/yuyumojing-workstation/actions/workflows/build-apps.yml" target="_blank" rel="noopener noreferrer" class="flex-1 px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+                  <a href="https://github.com/V-ME-FIFTY/fishmirror-workstation/actions/workflows/build-apps.yml" target="_blank" rel="noopener noreferrer" class="flex-1 px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
                     <i data-lucide="download" class="w-3.5 h-3.5"></i> 下载安卓 (.APK)
                   </a>
                   <button data-dl-action="mobile-pwa" type="button" class="dl-action-btn px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-violet-400 text-xs font-medium flex items-center gap-1">
@@ -509,6 +513,9 @@
               </button>
               <button data-quick-ai="03-提取状态摘要" type="button" class="quick-ai-btn px-2.5 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-medium transition-colors flex items-center gap-1">
                 <i data-lucide="file-text" class="w-3 h-3"></i> 提取摘要
+              </button>
+              <button id="btn-editor-qa" type="button" title="运行 4 道自动质检（净字数 / AI味 / 敏感词 / 番茄TTS听书体检）" class="px-2.5 py-1 rounded-md bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 font-medium transition-colors flex items-center gap-1">
+                <i data-lucide="shield-alert" class="w-3 h-3"></i> 双轨质检
               </button>
               <button id="btn-editor-to-video" type="button" class="px-2.5 py-1 rounded-md bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 font-medium transition-colors flex items-center gap-1">
                 <i data-lucide="clapperboard" class="w-3 h-3"></i> 一键转视频分镜
@@ -897,6 +904,11 @@
           </div>
         </div>
       </div>
+
+      <!-- ==================== VIEW 5: DUAL-TRACK FACTORY (QIMAO AUTO + FANQIE BOUTIQUE) ==================== -->
+      <div id="view-factory" class="hidden h-full overflow-y-auto custom-scroll p-4 sm:p-6 lg:p-8">
+        <div id="factory-root" class="max-w-7xl mx-auto space-y-5"></div>
+      </div>
     </main>
 
     <!-- Mobile Bottom Native-Style Navigation Bar (Android / Mobile Adapted) -->
@@ -941,11 +953,11 @@
       </div>
       <div class="p-5 space-y-4 text-xs">
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-          <button data-api-preset="demo" type="button" class="api-preset-btn py-2 px-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-center font-medium">内置演示</button>
-          <button data-api-preset="gemini" type="button" class="api-preset-btn py-2 px-2 rounded-xl border border-sky-300 dark:border-sky-700 bg-sky-50/70 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 hover:border-sky-500 text-center font-semibold">Gemini 官方</button>
-          <button data-api-preset="antigravity" type="button" class="api-preset-btn py-2 px-2 rounded-xl border border-violet-300 dark:border-violet-700 bg-violet-50/70 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300 hover:border-violet-500 text-center font-semibold">Antigravity</button>
+          <button data-api-preset="antigravity" type="button" class="api-preset-btn py-2 px-2 rounded-xl border-2 border-violet-400 dark:border-violet-600 bg-violet-50/80 dark:bg-violet-950/50 text-violet-700 dark:text-violet-300 hover:border-violet-500 text-center font-bold">Antigravity 推荐</button>
           <button data-api-preset="deepseek" type="button" class="api-preset-btn py-2 px-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-center font-medium">DeepSeek</button>
+          <button data-api-preset="gemini" type="button" class="api-preset-btn py-2 px-2 rounded-xl border border-sky-300 dark:border-sky-700 bg-sky-50/70 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 hover:border-sky-500 text-center font-semibold">Gemini 官方</button>
           <button data-api-preset="openai" type="button" class="api-preset-btn py-2 px-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-center font-medium">OpenAI/聚合</button>
+          <button data-api-preset="demo" type="button" class="api-preset-btn py-2 px-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-center font-medium">内置演示</button>
         </div>
         <div class="flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
           <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">快捷入口：</span>
@@ -1129,7 +1141,7 @@
           </div>
           <p class="text-slate-600 dark:text-slate-300 leading-relaxed">在电脑 Chrome / Edge 浏览器打开本站后，点击地址栏右侧的 <strong>「安装」</strong> 图标（或下方按钮），即可生成独立桌面窗口应用；也可下载离线 HTML 单文件双击本地运行。</p>
           <div class="flex flex-wrap gap-2 pt-1">
-            <a href="https://github.com/V-ME-FIFTY/yuyumojing-workstation/actions/workflows/build-apps.yml" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium inline-flex items-center gap-1">下载 Windows (.EXE)</a>
+            <a href="https://github.com/V-ME-FIFTY/fishmirror-workstation/actions/workflows/build-apps.yml" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium inline-flex items-center gap-1">下载 Windows (.EXE)</a>
             <button data-dl-action="pc-pwa" type="button" class="dl-action-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">极速安装桌面 App</button>
             <button data-dl-action="offline-html" type="button" class="dl-action-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">离线单文件 (.html)</button>
           </div>
@@ -1141,14 +1153,14 @@
           </div>
           <p class="text-slate-600 dark:text-slate-300 leading-relaxed">可直接下载安卓 <code class="text-violet-600 dark:text-violet-300">.APK</code> 安装包（进入最新绿色构建底部 Artifacts 获取），或在手机浏览器菜单点 <strong>「添加到主屏幕」</strong> 免安装包全屏使用。</p>
           <div class="flex flex-wrap gap-2 pt-1">
-            <a href="https://github.com/V-ME-FIFTY/yuyumojing-workstation/actions/workflows/build-apps.yml" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-medium inline-flex items-center gap-1">下载安卓 (.APK)</a>
+            <a href="https://github.com/V-ME-FIFTY/fishmirror-workstation/actions/workflows/build-apps.yml" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-medium inline-flex items-center gap-1">下载安卓 (.APK)</a>
             <button data-dl-action="mobile-pwa" type="button" class="dl-action-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">手机免装极速版</button>
           </div>
         </div>
 
         <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between gap-2">
-          <span>官方构建仓库：<strong>V-ME-FIFTY/yuyumojing-workstation</strong></span>
-          <a href="https://github.com/V-ME-FIFTY/yuyumojing-workstation" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">查看源码 →</a>
+          <span>官方构建仓库：<strong>V-ME-FIFTY/fishmirror-workstation</strong></span>
+          <a href="https://github.com/V-ME-FIFTY/fishmirror-workstation" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">查看源码 →</a>
         </div>
       </div>
     </div>
@@ -1341,7 +1353,8 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'yuyumojing_studio_v2';
+      const STORAGE_KEY = 'fishmirror_studio_v3';
+      const LEGACY_STORAGE_KEY = 'yuyumojing_studio_v2';
 
       const FOLDERS = [
         { id: '01-世界观与人设', label: '01-世界观与人设', icon: 'users', desc: '一个实体一篇笔记' },
@@ -1400,11 +1413,11 @@
             '03-正文': true
           },
           apiConfig: {
-            mode: 'demo',
-            provider: 'demo',
-            baseUrl: 'https://api.deepseek.com/v1/chat/completions',
+            mode: 'antigravity',
+            provider: 'antigravity',
+            baseUrl: 'http://127.0.0.1:8080/v1/chat/completions',
             apiKey: '',
-            model: 'demo'
+            model: 'gemini-2.5-pro'
           },
           customPrompts: [
             {
@@ -1461,7 +1474,7 @@
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.files) && parsed.files.length > 0) {
@@ -1574,7 +1587,7 @@
             ? 'mnav-btn flex flex-col items-center justify-center py-1.5 rounded-lg text-indigo-600 dark:text-indigo-400 font-bold bg-indigo-50/70 dark:bg-indigo-950/60'
             : 'mnav-btn flex flex-col items-center justify-center py-1.5 rounded-lg text-slate-500 dark:text-slate-400';
         });
-        ['welcome', 'workspace', 'longform', 'toolbox', 'storyboard', 'health'].forEach(v => {
+        ['welcome', 'workspace', 'longform', 'toolbox', 'storyboard', 'factory', 'health'].forEach(v => {
           const el = document.getElementById(`view-${v}`);
           if (el) el.classList.toggle('hidden', v !== state.activeView);
         });
@@ -2216,72 +2229,130 @@
           `> 💡 当前为内置演示引擎输出（已读取 ${mountedDocs.length} 篇挂载文档）。点击右上角「模型配置」填入 Gemini / Antigravity / DeepSeek / OpenAI 接口即可解锁真实大模型生成。`;
       }
 
-      // ==================== CREATIVE TOOLBOX GENERATOR ====================
-      function runCreativeTool() {
+      // ==================== CREATIVE TOOLBOX GENERATOR (REAL API + DEMO FALLBACK) ====================
+      async function runCreativeTool() {
         const tool = CREATIVE_TOOLS.find(t => t.id === activeToolId) || CREATIVE_TOOLS[0];
         const kw = (document.getElementById('tool-input').value || '').trim() || `${state.bookTitle}，底层少年逆袭、杀伐果断、伏笔深厚`;
         const g = state.bookGenre;
-        let out = '';
+        const outEl = document.getElementById('tool-output');
+        const btn = document.getElementById('btn-run-tool');
+        const oldBtnHtml = btn ? btn.innerHTML : '';
 
-        switch (tool.id) {
-          case 'title':
-            out = `【${g} · 爆款书名方案】\n核心关键词：${kw}\n\n` +
-              `1. 《青冥残玉：从废丹杂役到万界道祖》（直给金手指 + 成长跨度，适合番茄/起点升级流）\n` +
-              `2. 《长生从提纯废丹开始》（稳健流高点击句式，卖点一眼看懂）\n` +
-              `3. 《问鼎青冥》（古典大气短书名，适合强剧情精品路线）\n` +
-              `4. 《我有一枚太初玉，专吞大能道果》（爽点外露，适合快节奏无线风）\n` +
-              `5. 《夜雨拾玉录》（文艺悬疑感，适合慢热群像）`;
-            break;
-          case 'synopsis':
-            out = `【${g} · 黄金三段式简介】\n\n` +
-              `青石镇暴雨夜，采药少年林渊在破庙拾得一枚染血残玉。\n` +
-              `世人皆道凡界灵气枯竭、废丹如毒，唯独他掌中残玉能化腐朽为无垢灵液。\n` +
-              `直到测灵大典那日，高台上的灰袍长老睁开双眼——林渊才明白，这枚残玉吞下的从来不止是废丹，更是整个修仙界藏了千年的长生秘辛。\n\n` +
-              `（看点标签：#凡人流 #杀伐果断 #智商在线 #草蛇灰线）`;
-            break;
-          case 'outline':
-            out = `【${g} · 三卷长篇核心大纲】\n围绕：${kw}\n\n` +
-              `■ 第一卷 · 青石微末（1~60章）：破庙得宝 → 混入外门 → 借废丹暗中破境 → 揭穿长老炼丹局，外门大比一鸣惊人。\n` +
-              `■ 第二卷 · 秘境争锋（61~150章）：晋升内门 → 踏入上古灵脉秘境 → 残玉开启第二道灵纹 → 与世家天骄正面对决，查明身世线索。\n` +
-              `■ 第三卷 · 问道中州（151~260章）：走出偏远宗门 → 卷入正魔大战 → 以无垢道基重塑九境灵脉秩序。`;
-            break;
-          case 'beat':
-            out = `【${g} · 单章四幕细纲模板】\n主题：${kw}\n\n` +
-              `1. 起（0~600字）：交代紧迫时间线，主角在公开场合遭遇刁难或突发变故。\n` +
-              `2. 承（600~1300字）：主角顺势藏拙，暗中观察对手破绽并布局反制。\n` +
-              `3. 转（1300~2100字）：底牌亮出或借力打力，完成干脆利落的局势反转。\n` +
-              `4. 合（2100~2500字）：清点战利品，同时引出下一章的新人物或更深层隐患。`;
-            break;
-          case 'opening':
-            out = `【${g} · 黄金 300 字开篇】\n\n` +
-              `　　“验脉，杂灵根，下等。”\n\n` +
-              `　　执事弟子头也不抬，在名册上划掉林渊的名字，顺手把那块木牌扔回泥水里。周围响起几声压低的嗤笑——青石镇三年才出五个名额，谁也没想到最后一个竟是个连药锄都握不稳的采药郎。\n\n` +
-              `　　林渊弯腰捡起木牌，指腹抹去上面的泥点，没争辩半句。只有他自己知道，刚才手掌离开测灵碑的那一息，碑底暗纹里渗出的一缕残缺剑意，已经被他袖中的灰玉悄悄吞了个干净。`;
-            break;
-          case 'cheat':
-            out = `【${g} · 平衡型金手指设定】\n\n` +
-              `- **名称**：太初提纯玉（可随境界进化）\n` +
-              `- **核心能力**：吸收废丹、残损法器、妖兽戾气，剔除杂质并转化为精纯灵液或顿悟碎片。\n` +
-              `- **硬性代价（防战力崩坏）**：每次提纯需消耗自身气血与神识，不可在战斗中无限瞬发；高阶材料需先解锁对应玉纹。\n` +
-              `- **剧情驱动力**：迫使主角不断搜寻古战场、废丹房与秘境残宝，自然串联探索主线。`;
-            break;
-          case 'naming':
-            out = `【${g} · 精选命名库】\n\n` +
-              `- **男主/重要男配**：林渊、沈砚、顾长风、谢无咎、裴青崖\n` +
-              `- **女主/重要女配**：苏清晏、姜知微、宁婉仪、洛星河、温晚舟\n` +
-              `- **宗门/势力**：青冥宗、太虚剑阁、天机书院、玄阴殿、沧澜商盟\n` +
-              `- **功法/法宝**：《九渊吐纳诀》、《太初残玉》、断尘剑、玄冥黑铁戒`;
-            break;
-          default:
-            out = `【${g} · 立体人物卡】\n\n` +
-              `- **姓名**：顾长风\n` +
-              `- **身份**：表面玩世不恭的藏经阁守阁弟子，实为落魄剑修世家唯一遗孤\n` +
-              `- **反差感**：平时贪财怕死、遇事跑得比谁都快，但只要触及师门旧案便寸步不让\n` +
-              `- **核心台词**：“打打杀杀多费灵石，能用一两银子解决的事，何必拔剑？”`;
+        const promptMap = {
+          title: `请为【${g}】题材生成 6 个高点击率爆款网文书名与副标题（区分七猫直给爽感风与番茄脑洞精品风），核心卖点：${kw}。`,
+          synopsis: `请按黄金三段式（痛点处境 + 金手指反转 + 核心悬念钩子）为【${g}】网文写一份 250 字以内高留存简介，核心卖点：${kw}。`,
+          outline: `请为【${g}】网文搭建三卷 22 万字完整大纲（含每卷章节跨度、核心冲突升级、爽点兑现与 18 万字后收束伏笔大结局），核心卖点：${kw}。`,
+          beat: `请按起承转合四幕结构拆解单章 2300 字细纲（注明每幕字数分配、出场人物冲突与章尾断章钩子），本章主题：${kw}。`,
+          opening: `请写一段【${g}】黄金前 300 字开篇正文，禁止 AI 套话，用具体动作与对话直接抛出强冲突，核心元素：${kw}。`,
+          cheat: `请设计一套有成长空间、有硬性代价、后期不崩战力的【${g}】金手指外挂机制，核心关键词：${kw}。`,
+          naming: `请批量生成贴合【${g}】题材气质的 10 个主角/配角名、5 个势力名、5 个关键物品或功法名，要求读音顺口适合听书，关键词：${kw}。`,
+          character: `请生成一份立体主角与核心反派的人物卡（含表里反差、执念弱点、口癖台词与利益冲突点），题材：【${g}】，关键词：${kw}。`
+        };
+
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = '正在调用大模型生成...';
         }
 
-        document.getElementById('tool-output').textContent = out;
-        showToast(`已生成「${tool.name}」结果`, 'success');
+        let out = '';
+        let usedReal = false;
+
+        try {
+          // Prefer local dual-track engine if connected, else direct configured API
+          if (window.FishMirrorDualTrack && window.FishMirrorDualTrack.isEngineOnline()) {
+            const resp = await window.FishMirrorDualTrack.callEngineLlm({
+              tier: 'strong',
+              taskType: 'creative_tool',
+              systemPrompt: `你是资深中文网文总编，擅长【${g}】商业化爆款开书策划。输出清晰直接、拒绝水话与AI腔。`,
+              userPrompt: promptMap[tool.id] || `请为【${g}】创作「${tool.name}」：${kw}`,
+              meta: { toolName: tool.name, genre: g, bookTitle: state.bookTitle }
+            });
+            if (resp && resp.content) {
+              out = resp.content;
+              usedReal = true;
+            }
+          } else {
+            const baseUrl = (state.apiConfig.baseUrl || '').trim();
+            const isLocalGateway = /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//i.test(baseUrl);
+            const canCallReal = state.apiConfig.model !== 'demo' && (baseUrl.startsWith('https://') || isLocalGateway) && (Boolean(state.apiConfig.apiKey) || isLocalGateway);
+            if (canCallReal) {
+              const reply = await callCopilotAI(promptMap[tool.id] || `请为【${g}】生成「${tool.name}」内容：${kw}`);
+              if (reply && !reply.includes('当前为内置演示引擎输出')) {
+                out = reply;
+                usedReal = true;
+              }
+            }
+          }
+        } catch (err) {
+          showToast(`创意工具箱调用接口失败（${err.message}），已降级演示模板`, 'warning');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = oldBtnHtml;
+          }
+        }
+
+        if (!out) {
+          switch (tool.id) {
+            case 'title':
+              out = `【${g} · 爆款书名方案（离线演示模板）】\n核心关键词：${kw}\n\n` +
+                `1. 《青冥残玉：从废丹杂役到万界道祖》（直给金手指 + 成长跨度，适合七猫/番茄升级流）\n` +
+                `2. 《长生从提纯废丹开始》（稳健流高点击句式，卖点一眼看懂）\n` +
+                `3. 《问鼎青冥》（古典大气短书名，适合强剧情精品路线）\n` +
+                `4. 《我有一枚太初玉，专吞大能道果》（爽点外露，适合快节奏无线风）\n` +
+                `5. 《夜雨拾玉录》（文艺悬疑感，适合慢热群像）`;
+              break;
+            case 'synopsis':
+              out = `【${g} · 黄金三段式简介（离线演示模板）】\n\n` +
+                `青石镇暴雨夜，采药少年林渊在破庙拾得一枚染血残玉。\n` +
+                `世人皆道凡界灵气枯竭、废丹如毒，唯独他掌中残玉能化腐朽为无垢灵液。\n` +
+                `直到测灵大典那日，高台上的灰袍长老睁开双眼——林渊才明白，这枚残玉吞下的从来不止是废丹，更是整个修仙界藏了千年的长生秘辛。\n\n` +
+                `（看点标签：#凡人流 #杀伐果断 #智商在线 #草蛇灰线）`;
+              break;
+            case 'outline':
+              out = `【${g} · 三卷长篇核心大纲（离线演示模板）】\n围绕：${kw}\n\n` +
+                `■ 第一卷 · 青石微末（1~30章）：破庙得宝 → 混入外门 → 借废丹暗中破境 → 揭穿长老炼丹局，外门大比一鸣惊人。\n` +
+                `■ 第二卷 · 秘境争锋（31~75章）：晋升内门 → 踏入上古灵脉秘境 → 残玉开启第二道灵纹 → 与世家天骄正面对决。\n` +
+                `■ 第三卷 · 终局清算（76~100章 · 18万字收尾锁）：收束全部旧案伏笔，完整大结局完本。`;
+              break;
+            case 'beat':
+              out = `【${g} · 单章四幕细纲模板（离线演示模板）】\n主题：${kw}\n\n` +
+                `1. 起（0~550字）：交代紧迫时间线，主角在公开场合遭遇刁难或突发变故。\n` +
+                `2. 承（550~1200字）：主角顺势藏拙，暗中观察对手破绽并布局反制。\n` +
+                `3. 转（1200~1900字）：底牌亮出或借力打力，完成干脆利落的局势反转。\n` +
+                `4. 合（1900~2300字）：清点战利品，同时引出下一章的新人物或更深层隐患。`;
+              break;
+            case 'opening':
+              out = `【${g} · 黄金 300 字开篇（离线演示模板）】\n\n` +
+                `　　“验脉，杂灵根，下等。”\n\n` +
+                `　　执事弟子头也不抬，在名册上划掉林渊的名字，顺手把那块木牌扔回泥水里。周围响起几声压低的嗤笑——青石镇三年才出五个名额，谁也没想到最后一个竟是个连药锄都握不稳的采药郎。\n\n` +
+                `　　林渊弯腰捡起木牌，指腹抹去上面的泥点，没争辩半句。只有他自己知道，刚才手掌离开测灵碑的那一息，碑底暗纹里渗出的一缕残缺剑意，已经被他袖中的灰玉悄悄吞了个干净。`;
+              break;
+            case 'cheat':
+              out = `【${g} · 平衡型金手指设定（离线演示模板）】\n\n` +
+                `- **名称**：太初提纯玉（可随境界进化）\n` +
+                `- **核心能力**：吸收废丹、残损法器、妖兽戾气，剔除杂质并转化为精纯灵液或顿悟碎片。\n` +
+                `- **硬性代价（防战力崩坏）**：每次提纯需消耗自身气血与神识，不可在战斗中无限瞬发；高阶材料需先解锁对应玉纹。\n` +
+                `- **剧情驱动力**：迫使主角不断搜寻古战场、废丹房与秘境残宝，自然串联探索主线。`;
+              break;
+            case 'naming':
+              out = `【${g} · 精选命名库（离线演示模板）】\n\n` +
+                `- **男主/重要男配**：林渊、沈砚、顾长风、谢无咎、裴青崖\n` +
+                `- **女主/重要女配**：苏清晏、姜知微、宁婉仪、洛星河、温晚舟\n` +
+                `- **宗门/势力**：青冥宗、太虚剑阁、天机书院、玄阴殿、沧澜商盟\n` +
+                `- **功法/法宝**：《九渊吐纳诀》、《太初残玉》、断尘剑、玄冥黑铁戒`;
+              break;
+            default:
+              out = `【${g} · 立体人物卡（离线演示模板）】\n\n` +
+                `- **姓名**：顾长风\n` +
+                `- **身份**：表面玩世不恭的藏经阁守阁弟子，实为落魄剑修世家唯一遗孤\n` +
+                `- **反差感**：平时贪财怕死、遇事跑得比谁都快，但只要触及师门旧案便寸步不让\n` +
+                `- **核心台词**：“打打杀杀多费灵石，能用一两银子解决的事，何必拔剑？”`;
+          }
+        }
+
+        outEl.textContent = out;
+        showToast(usedReal ? `已通过真实大模型生成「${tool.name}」` : `已输出「${tool.name}」演示结果（配置本地网关或 API 可解锁真生成）`, usedReal ? 'success' : 'info');
       }
 
       // ==================== FILE OPERATIONS ====================
@@ -2612,6 +2683,9 @@
         if (state.activeView === 'toolbox') renderToolbox();
         if (state.activeView === 'storyboard') renderStoryboard();
         if (state.activeView === 'health') renderHealth();
+        if (state.activeView === 'factory' && window.FishMirrorDualTrack) {
+          window.FishMirrorDualTrack.render();
+        }
         refreshIcons();
       }
 
@@ -4076,10 +4150,48 @@
         }
       }
 
+      window.FishMirrorBridge = {
+        getState: () => state,
+        getActiveFile,
+        showToast,
+        refreshIcons,
+        openView: (viewName) => {
+          state.activeView = viewName;
+          saveState();
+          renderAll();
+        },
+        loadChapterIntoWorkspace: ({ bookTitle, genre, title, content, chapterNo }) => {
+          if (bookTitle) state.bookTitle = bookTitle;
+          if (genre) state.bookGenre = genre;
+          const existing = state.files.find(f => f.folder === '03-正文' && f.title === title);
+          if (existing) {
+            existing.content = content || '';
+            existing.updatedAt = '刚刚';
+            state.activeFileId = existing.id;
+          } else {
+            const nf = {
+              id: 'dt-' + Date.now(),
+              folder: '03-正文',
+              title: title || `第${chapterNo || (getChapters().length + 1)}章`,
+              order: Number(chapterNo) || (getChapters().length + 1),
+              status: '精修中',
+              updatedAt: '刚刚',
+              content: content || ''
+            };
+            state.files.push(nf);
+            state.activeFileId = nf.id;
+          }
+          state.activeView = 'workspace';
+          saveState();
+          renderAll();
+        }
+      };
+
       bindEvents();
       bindCrossPlatform();
       renderAll();
     })();
   </script>
+  <script src="./dual-track.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
-  "appId": "ci.kz.vme50.yuyumojing",
-  "appName": "鱼与墨镜工作站",
+  "appId": "ci.kz.vme50.fishmirror",
+  "appName": "鱼镜 FishMirror",
   "webDir": "www",
   "bundledWebRuntime": false
 }

@@ -18,7 +18,7 @@ jobs:
       - run: npx electron-builder --win --publish never
       - uses: actions/upload-artifact@v4
         with:
-          name: yuyumojing-windows-exe
+          name: fishmirror-windows-exe
           path: dist/*.exe
 
   build-android-apk:
@@ -39,5 +39,5 @@ jobs:
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: yuyumojing-android-apk
+          name: fishmirror-android-apk
           path: android/app/build/outputs/apk/debug/*.apk

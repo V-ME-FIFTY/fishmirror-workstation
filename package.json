@@ -1,20 +1,27 @@
 {
-  "name": "yuyumojing-workstation",
-  "version": "1.0.0",
-  "description": "鱼与墨镜工作站 — PC 桌面版 (Electron) + 安卓手机版 (Capacitor APK)",
+  "name": "fishmirror-workstation",
+  "version": "2.0.0",
+  "description": "鱼镜 FishMirror — AI 长篇小说双轨批产工作站（七猫全勤全自动 + 番茄精品人机协写 · Web / Electron / APK）",
   "main": "electron/main.js",
   "scripts": {
+    "start:engine": "node server/index.js",
+    "start:engine:mock": "node -e \"process.env.FISHMIRROR_MOCK_LLM='1'; require('./server/index.js');\"",
+    "sync:www": "node scripts/sync-www.mjs",
+    "test": "node --test tests/engine.test.mjs",
+    "publish:dry": "node scripts/schedule-publish.mjs --dry-run",
     "start:pc": "electron .",
-    "build:win": "electron-builder --win",
-    "build:mac": "electron-builder --mac",
-    "cap:sync": "npx cap sync android"
+    "build:win": "node scripts/sync-www.mjs && electron-builder --win",
+    "build:mac": "node scripts/sync-www.mjs && electron-builder --mac",
+    "cap:sync": "node scripts/sync-www.mjs && npx cap sync android"
   },
   "build": {
-    "appId": "ci.kz.vme50.yuyumojing",
-    "productName": "鱼与墨镜工作站",
+    "appId": "ci.kz.vme50.fishmirror",
+    "productName": "鱼镜 FishMirror",
     "files": [
       "www/**/*",
-      "electron/**/*"
+      "electron/**/*",
+      "server/**/*",
+      "scripts/**/*"
     ],
     "win": {
       "target": "nsis",
